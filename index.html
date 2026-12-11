@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System design, level by level</title>
+  <meta name="description" content="An interactive beginner course on system design: one app grows from a single server to a large system over eleven animated levels.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="hero">
+    <h1>Your app <b>grows</b>. Here’s what breaks.</h1>
+    <p>Eleven levels, from one API call to a system for millions. Move the traffic slider and watch which part fills up first. Each level fixes the last level’s problem.</p>
+    <ul class="legend" aria-label="Colour legend">
+      <li><i class="dot dot--request"></i>request</li>
+      <li><i class="dot dot--response"></i>response</li>
+      <li><i class="dot dot--ok"></i>fine</li>
+      <li><i class="dot dot--busy"></i>busy</li>
+      <li><i class="dot dot--hot"></i>overloaded</li>
+    </ul>
+  </header>
+
+  <main class="layout">
+    <!-- Left: animated diagram and controls -->
+    <section class="stage" aria-label="Animated diagram">
+      <div class="progress">
+        <span id="level-number">LEVEL 0 / 10</span>
+        <div class="progress__segments" id="segments"></div>
+      </div>
+
+      <h2 class="stage__title" id="level-title"></h2>
+      <p class="stage__scale" id="level-scale"></p>
+
+      <svg class="diagram" id="diagram" viewBox="0 0 640 400" role="img" aria-label="Diagram of the system at this level">
+        <g id="layer-edges"></g>
+        <g id="layer-nodes"></g>
+        <g id="layer-dots"></g>
+      </svg>
+
+      <div class="controls">
+        <div class="controls__row">
+          <span>Traffic: <strong id="traffic-value"></strong></span>
+          <strong id="bottleneck"></strong>
+        </div>
+        <input type="range" id="traffic" min="0" max="100" value="30" aria-label="Traffic">
+        <div class="controls__nav">
+          <button type="button" class="btn" id="prev">← Back</button>
+          <button type="button" class="btn btn--primary" id="next">Next level →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: explanation for the current level (filled by js/app.js) -->
+    <section class="panel" id="panel" aria-live="polite"></section>
+  </main>
+
+  <section class="path">
+    <h2>Your learning path</h2>
+    <p class="path__intro">Do one level a day. Tick it off when you can explain it to a friend without notes.</p>
+    <div class="steps" id="steps"></div>
+
+    <div class="path__more">
+      <div>
+        <h3>Then practise on real designs</h3>
+        <ol id="practice"></ol>
+      </div>
+      <div>
+        <h3>Go deeper</h3>
+        <ul>
+          <li><a href="https://www.youtube.com/@ByteByteGo" target="_blank" rel="noopener">ByteByteGo on YouTube</a> — short animated videos, the same style as this page</li>
+          <li><a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">System Design Primer</a> — free GitHub guide covering every topic here</li>
+          <li><i>System Design Interview</i> (Vol. 1) by Alex Xu — book; chapter 1 follows the same path as these levels</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="note">The traffic numbers and server limits in the diagrams are made-up teaching numbers, chosen so each problem shows up clearly. Video buttons open a YouTube search for the named video, so you always land on the current upload.</p>
+  </section>
+
+  <!-- Classic scripts (not modules) so the page also works when opened straight from disk. Order matters: data first. -->
+  <script src="js/levels.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

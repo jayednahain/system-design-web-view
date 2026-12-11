@@ -1,0 +1,191 @@
+/* ==========================================================================
+   System design, level by level — styles
+   Plain CSS, no preprocessor. Sections:
+   1. Fonts  2. Design tokens  3. Base  4. Header  5. Layout & stage
+   6. Panel  7. Learning path  8. Responsive  9. Reduced motion
+   ========================================================================== */
+
+/* 1. Fonts — bundled locally in /fonts so the page never depends on a CDN.
+   Inter & Inter Tight, SIL Open Font License (see fonts/OFL-LICENSE.txt). */
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("../fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-weight: 300; font-display: swap; src: url("../fonts/inter-tight-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-weight: 600; font-display: swap; src: url("../fonts/inter-tight-latin-600-normal.woff2") format("woff2"); }
+
+/* 2. Design tokens — change colours here, everywhere updates. */
+:root {
+  color-scheme: dark;
+
+  --bg: #0c0c0f;
+  --surface: #15161b;
+  --line: #2a2c35;
+  --ink: #eef0f5;
+  --ink-soft: #c9ccd6;
+  --muted: #9a9eab;
+
+  --gold: #f2c14e;      /* requests + accent */
+  --ok: #3ccf91;        /* under 70% load */
+  --busy: #ff9f43;      /* 70–99% load */
+  --hot: #ff4d5e;       /* overloaded */
+  --response: #e8ecf5;
+
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Inter Tight", var(--font-body);
+
+  --radius: 12px;
+  --max-width: 1240px;
+  --gutter: 20px;
+}
+
+/* 3. Base */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--font-body);
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; margin: 0; }
+p { margin: 0; }
+a { color: var(--gold); }
+button, input { font: inherit; }
+code { font-size: 0.92em; overflow-wrap: anywhere; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* 4. Header */
+.hero { max-width: var(--max-width); margin: 0 auto; padding: 28px var(--gutter) 8px; }
+.hero h1 { font-size: clamp(32px, 5vw, 50px); font-weight: 300; }
+.hero h1 b { font-weight: 600; }
+.hero p { color: var(--muted); margin-top: 10px; max-width: 68ch; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+.dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; }
+.dot--request { background: var(--gold); }
+.dot--response { background: var(--response); }
+.dot--ok { background: var(--ok); }
+.dot--busy { background: var(--busy); }
+.dot--hot { background: var(--hot); }
+
+/* 5. Layout & stage */
+.layout {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 12px var(--gutter) 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.stage {
+  position: sticky;
+  top: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 40%, #1a1b22, var(--bg) 70%);
+}
+
+.progress { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.progress__segments { display: flex; flex: 1; gap: 4px; }
+.progress__segments button { flex: 1; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; }
+.progress__segments button::before { content: ""; display: block; width: 100%; height: 4px; border-radius: 2px; background: #33353f; }
+.progress__segments button.is-on::before { background: var(--gold); }
+
+.stage__title { margin: 14px 0 2px; text-align: center; font-size: clamp(26px, 3.4vw, 38px); font-weight: 300; }
+.stage__title b { font-weight: 600; }
+.stage__scale { text-align: center; color: var(--muted); font-size: 14px; }
+
+.diagram { display: block; width: 100%; height: auto; margin-top: 6px; }
+.diagram text { font-family: var(--font-body); text-anchor: middle; }
+.diagram .label { fill: #e6e8ef; font-size: 13px; font-weight: 600; }
+.diagram .sublabel { fill: #8d91a0; font-size: 11px; }
+
+.controls { display: grid; gap: 8px; margin-top: 6px; }
+.controls__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; }
+.controls__nav { display: flex; gap: 10px; margin-top: 4px; }
+input[type="range"] { width: 100%; height: 44px; accent-color: var(--gold); cursor: pointer; }
+
+.btn { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font-weight: 600; cursor: pointer; }
+.btn--primary { background: var(--gold); border-color: var(--gold); color: #16130a; }
+.btn:disabled { opacity: 0.35; cursor: default; }
+
+/* 6. Panel */
+.panel h3 { margin: 22px 0 6px; font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--muted); }
+.panel__lead { font-size: 18px; }
+
+.callout { margin-top: 6px; padding: 14px 16px; border-radius: var(--radius); }
+.callout h3 { margin: 0 0 4px; }
+.callout--break { background: #2a1418; border: 1px solid #5a2129; margin-top: 18px; }
+.callout--break h3 { color: #ff8a95; }
+.callout--gain { background: #0f2a1f; border: 1px solid #1d5a3f; }
+.callout--gain h3 { color: #6fe3b0; }
+.callout--warn { background: #2b2210; border: 1px solid #6a5220; }
+.callout--warn h3 { color: var(--gold); }
+
+.meters { display: grid; gap: 7px; }
+.meter { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) 3.6em; gap: 10px; align-items: center; font-size: 14px; }
+.meter__bar { height: 8px; border-radius: 4px; background: #262831; overflow: hidden; }
+.meter__bar i { display: block; height: 100%; border-radius: 4px; }
+.meter b { text-align: right; font-weight: 600; }
+.meters__rejected { margin-top: 4px; color: var(--hot); font-size: 14px; }
+
+.resources { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.resources div { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 14px; }
+.resources b { display: block; font-size: 13px; color: var(--gold); }
+
+.words { display: grid; gap: 6px; margin: 0; }
+.words div { font-size: 15px; }
+.words dt { display: inline; font-weight: 600; }
+.words dt::after { content: " — "; }
+.words dd { display: inline; margin: 0; color: var(--ink-soft); }
+
+.videos { display: grid; gap: 8px; }
+.video { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 15px; text-decoration: none; }
+.video:hover { border-color: var(--gold); }
+.video svg { flex: none; }
+.video small { display: block; color: var(--muted); font-size: 13px; }
+
+.done { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 20px; font-size: 15px; cursor: pointer; }
+.done input { width: 22px; height: 22px; accent-color: var(--gold); }
+
+/* 7. Learning path */
+.path { max-width: var(--max-width); margin: 0 auto; padding: 10px var(--gutter) 60px; }
+.path h2 { margin-bottom: 6px; font-size: clamp(28px, 4vw, 40px); font-weight: 300; }
+.path__intro { margin-bottom: 18px; color: var(--muted); }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.steps button { min-height: 44px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
+.steps button.is-current { border-color: var(--gold); }
+.steps small { display: block; color: var(--muted); font-size: 13px; }
+.steps .tick { color: var(--ok); font-weight: 600; }
+
+.path__more { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 36px; }
+.path__more h3 { margin-bottom: 10px; font-size: 22px; font-weight: 600; }
+.path__more ol, .path__more ul { display: grid; gap: 8px; margin: 0; padding-left: 20px; }
+.note { margin-top: 28px; color: var(--muted); font-size: 13px; }
+
+/* 8. Responsive */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .stage { position: static; }
+}
+
+/* Phones: the diagram shrinks to ~55% size, so enlarge its labels
+   (SVG units) and hide the small sublabels to keep them readable. */
+@media (max-width: 600px) {
+  :root { --gutter: 12px; }
+  .stage { padding: 12px 8px; }
+  .diagram .label { font-size: 19px; }
+  .diagram .sublabel { display: none; }
+  .meter { grid-template-columns: 7.5em minmax(0, 1fr) 3.2em; }
+}
+
+/* 9. Reduced motion — app.js also stops the dot animation. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
